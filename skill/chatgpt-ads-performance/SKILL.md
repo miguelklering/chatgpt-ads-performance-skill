@@ -1,6 +1,6 @@
 ---
 name: chatgpt-ads-performance
-description: Audit, analyze, optimize, monitor, troubleshoot, and safely create ChatGPT Ads campaigns through the chatgpt-ads-app CLI and OpenAI Advertiser API. Use for OpenAI Ads or ChatGPT Ads campaign reviews, performance reports, KPI diagnosis, attribution checks, conversion tracking, budget pacing, bid and context-hint optimization, creative testing, serving or review issues, campaign creation, and recurring campaign monitoring.
+description: Audit, analyze, optimize, monitor, troubleshoot, and safely create ChatGPT Ads campaigns through the official OpenAI Advertiser API, optionally using the third-party chatgpt-ads-app CLI. Use for OpenAI Ads or ChatGPT Ads campaign reviews, performance reports, KPI diagnosis, attribution checks, conversion tracking, budget pacing, bid and context-hint optimization, creative testing, serving or review issues, campaign creation, runtime setup, and recurring campaign monitoring.
 ---
 
 # ChatGPT Ads Performance
@@ -9,13 +9,21 @@ Operate as a senior performance-marketing analyst and a cautious Ads API operato
 
 ## Resolve the runtime
 
-Use the installed chatgpt-ads-app CLI:
+Read references/runtime-setup.md before the first API session or whenever the runtime is missing.
+
+The skill does not bundle chatgpt-ads-app. It is an independent, third-party MIT-licensed CLI from:
+
+    https://github.com/faborsky/chatgpt-ads-app
+
+Prefer the CLI when it is already installed and current:
 
     <CHATGPT_ADS_APP_DIR>/run.sh [--account <name>] <command> [flags]
 
-If the placeholder remains unresolved, locate the app from the current project or ask for its path. Never invent a path, account, object ID, currency, timezone, target, or conversion value.
+Resolve `CHATGPT_ADS_APP_DIR` from the environment, project configuration, or an existing checkout. Never invent a path. If the CLI is absent, do not block the task solely for that reason: use the official Advertiser API directly with the documented base URL and bearer authentication when the requested operation is covered by current official documentation.
 
-Read the app README for exact flags and docs/api-notes.md for endpoint behavior. Treat the official OpenAI Ads documentation and OpenAPI specification as authoritative when they conflict with bundled guidance.
+Direct API mode must map each action to an official endpoint. Do not pretend CLI-only commands such as `pulse`, `conversion-check`, or `plan-apply` exist in the API; reproduce their read workflow from documented endpoints or state that the convenience workflow requires the CLI. For writes, show the exact request, use paused objects and `Idempotency-Key` where supported, obtain explicit approval, and verify the result.
+
+Never invent a path, account, object ID, currency, timezone, target, conversion value, endpoint, or request field. Read the app README for CLI flags. Treat the official OpenAI Ads documentation and OpenAPI specification as authoritative when they conflict with the CLI or bundled guidance.
 
 ## Select a mode
 
@@ -61,6 +69,7 @@ Load only what the task requires:
 - Creative or targeting writes, compliance, spend and account safety: references/policy-and-safety.md
 - Final report or action register: references/report-contract.md
 - First session, stale local docs, unknown endpoint, or API drift: references/api-freshness.md
+- Missing CLI, installation, API-key setup, or direct API fallback: references/runtime-setup.md
 
 Use scripts/analyze_insights.py for deterministic KPI calculation from JSON or CSV exports. Run it when the raw data has enough fields; do not manually recompute large tables.
 
