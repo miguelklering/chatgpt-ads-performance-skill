@@ -31,7 +31,8 @@ The skill is designed for ChatGPT/Codex and Claude Code. It combines a strict re
     │   ├── monitoring-playbook.md
     │   ├── optimization-playbook.md
     │   ├── policy-and-safety.md
-    │   └── report-contract.md
+    │   ├── report-contract.md
+    │   └── runtime-setup.md
     └── scripts/analyze_insights.py
 
 ## Compatibility
@@ -65,11 +66,56 @@ Claude Code ignores agents/openai.yaml and uses SKILL.md, references, and script
 ## Requirements
 
 - A configured OpenAI Ads account and Advertiser API key
-- The chatgpt-ads-app CLI or an equivalent implementation of the documented commands
+- Either direct access to the official OpenAI Advertiser API or the optional chatgpt-ads-app CLI
 - Python 3.10 or newer for scripts/analyze_insights.py
 - Permission to access the account and apply any requested changes
 
-Resolve the placeholder CHATGPT_ADS_APP_DIR in SKILL.md during installation, or make the CLI location discoverable in the project.
+`chatgpt-ads-app` is not bundled with this skill and is not an official OpenAI package. It is an independent MIT-licensed project by Jindřich Fáborský. The skill can operate without it by calling the official Advertiser API directly.
+
+## Runtime setup
+
+### Option A — Install the optional chatgpt-ads-app CLI
+
+Original source: [faborsky/chatgpt-ads-app](https://github.com/faborsky/chatgpt-ads-app)
+
+Linux, macOS, WSL, or Git Bash:
+
+    git clone https://github.com/faborsky/chatgpt-ads-app.git
+    cd chatgpt-ads-app
+    ./setup.sh
+    # Edit .env and add OPENAI_ADS_API_KEY
+    ./run.sh account
+
+Windows PowerShell:
+
+    git clone https://github.com/faborsky/chatgpt-ads-app.git
+    cd chatgpt-ads-app
+    py -m venv .venv
+    .venv\Scripts\python.exe -m pip install -r requirements.txt
+    Copy-Item .env.example .env
+    # Edit .env and add OPENAI_ADS_API_KEY
+    .venv\Scripts\python.exe chatgpt_ads_cli.py account
+
+Optionally expose the installation path:
+
+    export CHATGPT_ADS_APP_DIR=/absolute/path/to/chatgpt-ads-app
+
+### Option B — Use the official Advertiser API directly
+
+Create the key in **OpenAI Ads Manager -> Settings -> API keys**, store it as `OPENAI_ADS_API_KEY`, and verify access:
+
+    curl -sS "https://api.ads.openai.com/v1/ad_account" \
+      -H "Authorization: Bearer $OPENAI_ADS_API_KEY" \
+      -H "Accept: application/json"
+
+Official documentation:
+
+- [Advertiser API overview](https://developers.openai.com/ads/api-overview)
+- [Quickstart](https://developers.openai.com/ads/api-quickstart)
+- [Authentication](https://developers.openai.com/ads/api-reference/authentication)
+- [OpenAPI specification](https://developers.openai.com/ads/openapi.json)
+
+The API base URL is `https://api.ads.openai.com/v1` and authentication uses `Authorization: Bearer $OPENAI_ADS_API_KEY`. Keep the key out of chat, logs, source code, and Git. The complete decision logic, multi-account setup, Windows instructions, safety controls, and direct-mode mapping are in `references/runtime-setup.md`.
 
 ## Example requests
 
@@ -156,7 +202,8 @@ A skill foi desenvolvida para ChatGPT/Codex e Claude Code. Ela combina operaçã
     │   ├── monitoring-playbook.md
     │   ├── optimization-playbook.md
     │   ├── policy-and-safety.md
-    │   └── report-contract.md
+    │   ├── report-contract.md
+    │   └── runtime-setup.md
     └── scripts/analyze_insights.py
 
 ## Compatibilidade
@@ -190,11 +237,56 @@ O Claude Code ignora agents/openai.yaml e utiliza normalmente o SKILL.md, as ref
 ## Requisitos
 
 - Conta do OpenAI Ads configurada e chave da Advertiser API
-- CLI chatgpt-ads-app ou uma implementação equivalente dos comandos documentados
+- Acesso direto à Advertiser API oficial ou à CLI opcional chatgpt-ads-app
 - Python 3.10 ou superior para scripts/analyze_insights.py
 - Permissão para acessar a conta e aplicar eventuais alterações solicitadas
 
-Durante a instalação, substitua o placeholder CHATGPT_ADS_APP_DIR presente no SKILL.md ou deixe o local da CLI identificável dentro do projeto.
+O `chatgpt-ads-app` não está incluído nesta skill e não é um pacote oficial da OpenAI. Ele é um projeto independente sob licença MIT, criado por Jindřich Fáborský. A skill também funciona sem esse programa, acessando diretamente a Advertiser API oficial.
+
+## Configuração do ambiente de execução
+
+### Opção A — Instalar a CLI opcional chatgpt-ads-app
+
+Fonte original: [faborsky/chatgpt-ads-app](https://github.com/faborsky/chatgpt-ads-app)
+
+Linux, macOS, WSL ou Git Bash:
+
+    git clone https://github.com/faborsky/chatgpt-ads-app.git
+    cd chatgpt-ads-app
+    ./setup.sh
+    # Edite o .env e adicione OPENAI_ADS_API_KEY
+    ./run.sh account
+
+Windows PowerShell:
+
+    git clone https://github.com/faborsky/chatgpt-ads-app.git
+    cd chatgpt-ads-app
+    py -m venv .venv
+    .venv\Scripts\python.exe -m pip install -r requirements.txt
+    Copy-Item .env.example .env
+    # Edite o .env e adicione OPENAI_ADS_API_KEY
+    .venv\Scripts\python.exe chatgpt_ads_cli.py account
+
+Opcionalmente, informe o caminho da instalação:
+
+    export CHATGPT_ADS_APP_DIR=/caminho/absoluto/chatgpt-ads-app
+
+### Opção B — Usar diretamente a Advertiser API oficial
+
+Crie a chave em **OpenAI Ads Manager -> Settings -> API keys**, salve-a como `OPENAI_ADS_API_KEY` e verifique o acesso:
+
+    curl -sS "https://api.ads.openai.com/v1/ad_account" \
+      -H "Authorization: Bearer $OPENAI_ADS_API_KEY" \
+      -H "Accept: application/json"
+
+Documentação oficial:
+
+- [Visão geral da Advertiser API](https://developers.openai.com/ads/api-overview)
+- [Guia rápido](https://developers.openai.com/ads/api-quickstart)
+- [Autenticação](https://developers.openai.com/ads/api-reference/authentication)
+- [Especificação OpenAPI](https://developers.openai.com/ads/openapi.json)
+
+A URL-base é `https://api.ads.openai.com/v1`, com autenticação pelo cabeçalho `Authorization: Bearer $OPENAI_ADS_API_KEY`. Não coloque a chave em conversas, logs, código-fonte ou Git. A lógica completa de escolha, configuração de múltiplas contas, instruções para Windows, controles de segurança e equivalências no modo direto estão em `references/runtime-setup.md`.
 
 ## Exemplos de solicitações
 
