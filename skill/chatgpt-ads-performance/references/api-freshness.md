@@ -14,6 +14,8 @@ Use official sources:
 
 - https://developers.openai.com/ads
 - https://developers.openai.com/ads/api-overview
+- https://developers.openai.com/ads/api-quickstart
+- https://developers.openai.com/ads/api-reference/authentication
 - https://developers.openai.com/ads/openapi.json
 - https://developers.openai.com/ads/reporting
 - https://developers.openai.com/ads/troubleshooting
@@ -21,12 +23,14 @@ Use official sources:
 
 Do not use third-party blog posts as endpoint authority.
 
+The optional CLI source is https://github.com/faborsky/chatgpt-ads-app. Treat its README, releases, and command behavior as authority only for that third-party program, never for the official API contract.
+
 ## 2. Freshness gate
 
 At the first session for an account, after a CLI update, after an unknown validation error, or when local documentation is more than seven days behind:
 
 1. read the official API changelog
-2. compare the current OpenAPI specification with the CLI version and command map
+2. when using the optional CLI, compare the current OpenAPI specification with the CLI version and command map
 3. check the relevant endpoint page
 4. check current policy before creative writes
 5. record the verification date
