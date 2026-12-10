@@ -17,7 +17,7 @@ Design rules:
 - Compare against a prior period per entity and decompose CPA changes into
   CPC and CVR effects.
 
-Python 3.9+; standard library only.
+Python 3.10+; standard library only.
 """
 
 from __future__ import annotations

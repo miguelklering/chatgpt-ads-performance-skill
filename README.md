@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![OpenAI Ads API](https://img.shields.io/badge/OpenAI%20Ads%20API-2.3.0%20verified%202026--12--10-412991)
 ![Agent Skill](https://img.shields.io/badge/Agent%20Skill-Claude%20Code%20%7C%20Codex%20%7C%20ChatGPT-blue)
-![Python](https://img.shields.io/badge/python-3.9%2B-3776AB)
+![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)
 
 **An open-source Agent Skill that turns Claude Code, Codex, or ChatGPT into a senior performance marketer for ChatGPT Ads (OpenAI Ads).** It audits accounts, explains CPA and ROAS changes, plans Target CPA / Target CPC bidding, checks Pixel and Conversions API tracking, monitors campaigns, and creates campaigns safely through the official OpenAI Advertiser API — read-only by default, with dry-runs and explicit approval before every write.
 
