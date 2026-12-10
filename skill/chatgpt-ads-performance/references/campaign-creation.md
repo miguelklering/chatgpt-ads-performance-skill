@@ -36,7 +36,7 @@ Ask only for missing information that materially changes the setup. Mark assumpt
 Do not create while a critical gate is red:
 
 1. correct ad account, legal entity, currency, and timezone
-2. approved brand and working payment method
+2. approved brand, favicon, working payment method, and completed identity verification
 3. spend fuse or explicit campaign-level fallback
 4. allowed category and compliant claims
 5. public landing page returning 200 to OAI-AdsBot
@@ -55,7 +55,9 @@ Use:
 - ad group for one intent, context-hint strategy, bid, and product set
 - ad for one message and visual treatment
 
-Start new advertisers on clicks with a daily budget when conversion history is not reliable. Use conversion optimization only with a supported standard event and healthy history. Objective choices may be immutable.
+Start new advertisers on clicks with a daily budget when conversion history is not reliable. Use conversion optimization (oCPC, billed per click) only with one supported standard event and healthy history.
+
+The objective and the conversion event are immutable after creation; a different goal requires a new campaign. Choose the bid strategy from `bidding-and-budgets.md`: from 2027 new click and conversion ad groups use Target CPC / Target CPA or intelligent bidding, not Max Bid. Consider other modes when eligible: product feeds, Sponsored Business Agents, and qualified leads (`formats-and-features.md`).
 
 Keep one market and one objective per campaign when economics or targeting differ materially.
 
@@ -91,7 +93,11 @@ Mine language from:
 
 Hints are relevance signals, not exact-match keywords. Do not imply access to user chats.
 
+Write specific use cases ("lightweight trail shoes for rocky terrain"), not single words. Keep geography and audiences in targeting fields. Avoid sensitive topics (health, mental health, politics): ads are not placed there.
+
 ## 5. Creative design
+
+Hard limits: title 3–50 characters, body up to 100, image JPEG/PNG/WebP of at least 640×640, destination up to 2,048 characters. Single-image ads show a default "Learn more" call to action.
 
 Write for the small placement:
 
@@ -132,11 +138,13 @@ Before launch:
 
 Record explicit click attribution, view attribution, and time basis for reporting. The API added selectable attribution settings to Insights on 2026-09-30; omitted values can change totals compared with older reports.
 
-Use a full UTM template on each ad group when that is the live-verified operating pattern. Keep utm_content unique for each experimental cell.
+Tracking templates combine across levels and, for duplicate keys, the most specific level wins (Feed < Account < Campaign < Ad group < Ad). Put stable keys (utm_source, utm_medium, click_id={oppref}) at account or campaign level and the experimental key (utm_content) at ad-group or ad level. Keep utm_content unique for each experimental cell and never include reserved query parameters.
 
 ## 7. Plan, dry-run, and activation
 
-Prefer a single plan file:
+With the optional CLI, prefer a single plan file. In direct API mode, use the request sequence in `direct-api-recipes.md` section 6, or a Bulk API job with `validate_only: true` when the account has Bulk access.
+
+Plan contents:
 
 - paused campaign
 - daily budget
@@ -166,6 +174,8 @@ Activate only after approval and review success:
 1. ads
 2. ad groups
 3. campaign
+
+Before activating, confirm the saved `targeting.locations` (Ads Manager-generated campaigns have defaulted to the United States), the saved `bidding_config` strategy, and that the daily budget covers each target.
 
 ## 8. Post-launch learning plan
 

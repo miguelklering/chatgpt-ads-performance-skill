@@ -41,9 +41,12 @@ Record these parameters with every analysis:
 - click attribution window
 - view attribution window
 - attribution time basis: ad event or conversion event
+- conversion basis used for decisions: click-through (default) or total
 - conversion event and source
 - data extraction time
 - whether current-day data is included
+
+Read `measurement-and-attribution.md` for field semantics. Always request click-through and view-through conversions separately, `data_status`, and the `order_created_*` revenue fields.
 
 Use periods ending yesterday unless the task is incident monitoring. Current impressions and clicks may arrive before finalized spend; conversions may arrive later. Prefer API-returned CPC and CPM for very recent windows.
 
@@ -58,14 +61,17 @@ Use decimal ratios internally and percentages for display.
 | CTR | clicks / impressions | Creative and contextual response |
 | CPC | spend / clicks | Cost of traffic |
 | CPM | spend × 1,000 / impressions | Cost of delivery |
-| CVR | conversions / clicks | Post-click and conversion response |
-| CPA | spend / conversions | Cost per attributed conversion |
+| CVR | click-through conversions / clicks (API `post_click_cvr`) | Post-click and conversion response |
+| CPA | spend / click-through conversions | Cost per click-attributed conversion; API `cpa` includes view-through |
+| View-through share | view-through / total conversions | How much of the reported total depends on views |
 | Revenue per click | revenue / clicks | Economic value of traffic |
 | ROAS | revenue / spend | Gross revenue efficiency |
 | Contribution ROAS | contribution profit before ads / spend | Margin-aware efficiency |
 | Profit after ads | contribution profit before ads − spend | Absolute return |
 | Budget delivery | spend / planned spend | Pacing |
-| Impression share | unavailable unless the API supplies it | Do not infer |
+| Frequency | impressions / reach (API `frequency`) | Exposure pressure; reach is not additive |
+| Unique CTR | click reach / reach | Creative response net of repeat exposure |
+| Impression share | unavailable | Do not infer |
 
 Handle zero denominators as unavailable, not zero.
 
@@ -257,7 +263,7 @@ Never call an entity inefficient solely because it spent less than another entit
 
 ## 9. Segmentation
 
-Inspect country, device, product, and platform only when:
+Platform segments carry delivery metrics only, not conversions; conversion breakdowns exist only by device and country. Inspect country, device, product, and platform only when:
 
 - the segment has enough volume
 - the segment can be acted on
@@ -289,7 +295,10 @@ Do not project linearly beyond two to three times observed spend without warning
 Avoid:
 
 - using the current incomplete day in a period comparison
-- mixing click-through and total conversions
+- mixing click-through and total conversions (API `conversions` and `cpa` include one-day view-through by default)
+- reading deprecated `roas` / `attributed_sales_amount` instead of `order_created_*`
+- confusing micros, minor units, and major units
+- summing reach or frequency across rows
 - recomputing recent CPC from non-finalized fields when API CPC exists
 - comparing different attribution windows
 - treating view-through conversion as click-based bidding evidence

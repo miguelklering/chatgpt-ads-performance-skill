@@ -20,6 +20,17 @@ The CLI is not bundled with this skill and is not an official OpenAI package. It
 
 Prefer an existing, current CLI installation. If none exists, use direct API mode for documented operations unless the user specifically asks to install the CLI or the task depends on a CLI-only convenience workflow.
 
+### CLI capability gate
+
+"Current" means the installed CLI supports what the task needs. Check its version and README before use. As of 2026-12-10 the latest upstream release is v1.5.0 (2026-09-24), which predates:
+
+- explicit attribution parameters on Insights (2026-09-30) — its reports use the account's default attribution
+- multi-image ads (2026-10-26)
+- Target CPC / Target CPA (`target_micros`, 2026-11-18) and the 2027-01-01 Max Bid retirement
+- reach, frequency, and view-time metrics (2026-11)
+
+Until the CLI supports them, use direct API mode (`direct-api-recipes.md`) for performance reports that compare periods or judge CPA, and for every bidding write. The CLI remains useful for account reads, serving and review summaries, and plan-based creation with fixed structures. Label any CLI-sourced conversion figure "default attribution".
+
 ## 2. Install the optional CLI
 
 Requirements: Git, Python 3.9 or newer, an OpenAI Ads account, and an Advertiser API key.
@@ -69,9 +80,9 @@ OPENAI_ADS_API_KEY=replace_with_your_ads_key
 Multiple accounts:
 
 ```dotenv
-OPENAI_ADS_API_KEY_RAMALVIRTUAL=replace_with_account_key
-OPENAI_ADS_API_KEY_IPFORCE=replace_with_account_key
-OPENAI_ADS_DEFAULT_ACCOUNT=ramalvirtual
+OPENAI_ADS_API_KEY_BRAND_A=replace_with_account_key
+OPENAI_ADS_API_KEY_BRAND_B=replace_with_account_key
+OPENAI_ADS_DEFAULT_ACCOUNT=brand_a
 ```
 
 Use `--account <name>` on CLI calls when more than one key exists. Before a write, retrieve the account and confirm its name, currency, and timezone.
@@ -125,10 +136,11 @@ Direct mode rules:
 - create campaign objects as `paused` even if an official quickstart shows `active`
 - show the exact method, URL, query, and JSON body before every write
 - obtain explicit approval immediately before the write
-- verify through a follow-up GET and use Audit Logs when appropriate
+- verify through a follow-up GET and use `GET /audit_logs` for change history
+- for list fields (`context_hints`, `creative.file_ids`), send the complete merged list: updates replace
 - never translate an undocumented CLI flag into a guessed API field
 
-CLI convenience workflows are not API endpoints. In direct mode:
+CLI convenience workflows are not API endpoints. `direct-api-recipes.md` has the exact request sequences. In direct mode:
 
 - `pulse` becomes a sequence of account, campaign, review/serving, Insights, and conversion reads
 - `conversion-check` becomes explicit pixel/CAPI/event-setting and campaign-linkage reads

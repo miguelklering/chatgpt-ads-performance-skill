@@ -12,7 +12,15 @@
 
 ## 1. Source of truth
 
-Read the current official OpenAI Ad Policies and Ad Tools Terms before creating or editing creative. Policies change faster than bundled skills. If this file conflicts with official policy, official policy wins.
+Read the current official OpenAI Ad Policies (https://openai.com/policies/ad-policies/, revised 2026-11-20 at the last check) and Ad Tools Terms before creating or editing creative. Rejection messages in the Ads Manager Policy Center name the policy that applies; read them before rewriting anything. Policies change faster than bundled skills. If this file conflicts with official policy, official policy wins.
+
+## Inventory facts that shape every plan
+
+- Ads reach Free and Go users and logged-out experiences only; no accounts identified as under 18.
+- Ads are not placed in sensitive or regulated conversations (for example personal health, mental health, politics) or brand-unsafe contexts. Do not plan hints or creative around them.
+- Financial services, healthcare, and legal services require advertiser approval; several categories are disallowed or limited per country (`policy_country_targeting_*` serving codes).
+- Ads must not imitate the ChatGPT or OpenAI interface.
+- Creative, image, and landing page must be consistent end to end.
 
 ## 2. Hard stops
 
@@ -70,7 +78,8 @@ Confirm:
 - correct hashing and normalization
 - secure server-side handling
 - audience market eligibility
-- EEA/Switzerland limitations
+- EEA/Switzerland: custom audiences are not supported
+- Brazil (LGPD): documented legal basis and consent for Pixel identifiers, advanced matching, and customer lists; honor revocation by removing audience members
 - no secrets or raw identifiers in committed files
 
 ## 6. Spend and account safety

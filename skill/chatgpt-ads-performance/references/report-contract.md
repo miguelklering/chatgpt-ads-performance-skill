@@ -34,6 +34,8 @@ Always state:
 - click attribution window
 - view attribution window
 - attribution time basis
+- conversion basis for decisions (click-through by default) and view-through share
+- saved bidding strategy per analyzed ad group
 - incomplete days excluded or included
 - conversion source
 - data freshness
@@ -58,7 +60,9 @@ Use a table:
 | CPC | | | | | | |
 | Conversions | | | | | | |
 | CVR | | | | | | |
-| CPA | | | | | | |
+| CPA (click-through) | | | | | | |
+| View-through share | | | | | | |
+| Frequency | | | | | | |
 | Revenue | | | | | | |
 | ROAS | | | | | | |
 

@@ -7,7 +7,8 @@
 3. Steady-state cadence
 4. Incident checks
 5. Alert thresholds
-6. Checkpoint format
+6. Change attribution and data retention
+7. Checkpoint format
 
 ## 1. Monitoring modes
 
@@ -110,7 +111,8 @@ Keep the output short when no material change exists.
 
 Escalate immediately for:
 
-- payment or account suspension
+- payment or account suspension, identity-verification or account-integrity review
+- system-paused campaign awaiting review-resume confirmation
 - spend limit missing where one is expected
 - wrong market or currency
 - unexpected budget or targeting change
@@ -142,14 +144,23 @@ Useful defaults:
 - zero impressions for an approved active entity after 24 hours
 - clicks with no conversion events when the site normally records events
 - conversion count down more than 50% versus an equivalent period, with stable clicks
-- CPA above target by 30% with decision-ready evidence
+- click-through CPA above target by 30% with decision-ready evidence
+- frequency above 4 with falling unique CTR over seven days
+- view-through share of conversions above 50% when decisions rely on totals
+- bidding_config strategy differs from the last approved plan
 - ROAS below target by 20% with decision-ready evidence
 - landing non-200 or oppref loss: immediate
 - any wrong geography, payment issue, or policy rejection: immediate
 
 Use both a relative and an absolute threshold to avoid noisy alerts on tiny numbers.
 
-## 6. Checkpoint format
+## 6. Change attribution and data retention
+
+- Pull `GET /audit_logs` for the period since the last checkpoint. Changes can come from Ads Manager users, its AI assistant, the Ads Manager plugin in ChatGPT, HubSpot or Shopify integrations, partners, and this skill. List them with actor and timestamp before explaining any KPI change.
+- Insights history expires: hourly and product data after about 30 days, other delivery data after 365 days. Save each checkpoint's raw export (JSON) alongside the checkpoint so later reviews can compare.
+- Watch dated platform changes from `api-freshness.md` (for example the 2027-01-01 Max Bid retirement) as scheduled incidents.
+
+## 7. Checkpoint format
 
 Record:
 
@@ -159,7 +170,8 @@ Record:
 | Account | Name and currency |
 | Scope | Campaigns or full account |
 | Period | Complete dates |
-| Attribution | Click, view, and time basis |
+| Attribution | Click, view, time basis, and conversion basis (click/total) |
+| Bidding | Saved strategy and amount per ad group |
 | Spend | Current and comparison |
 | Conversions | Current and comparison |
 | CPA/ROAS | Current and comparison |
