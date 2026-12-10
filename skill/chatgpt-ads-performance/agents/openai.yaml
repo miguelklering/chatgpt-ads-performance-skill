@@ -1,8 +1,8 @@
 interface:
   display_name: ChatGPT Ads Performance
-  short_description: Analyze, optimize, and monitor Ads campaigns
-  default_prompt: Use $chatgpt-ads-performance to audit my campaigns, diagnose performance
-    issues, and propose a safe optimization plan.
+  short_description: Audit, optimize, and monitor ChatGPT Ads with Target CPA/CPC
+  default_prompt: Use $chatgpt-ads-performance to audit my ChatGPT Ads campaigns with explicit
+    attribution, check tracking and bidding, and propose a safe optimization plan without changing anything.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

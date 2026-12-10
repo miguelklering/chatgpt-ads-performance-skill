@@ -1,0 +1,9 @@
+{"data": [
+  {"campaign_id": "cmpn_A", "campaign_name": "Cloud PBX", "impressions": 20000, "clicks": 400, "spend": 800.0,
+   "conversions": 40, "click_through_conversions": 12, "view_through_conversions": 28,
+   "order_created_attributed_sales": null, "order_created_attributed_sales_currency": "BRL"},
+  {"campaign_id": "cmpn_B", "campaign_name": "B2B Fiber", "impressions": 15000, "clicks": 300, "spend": 600.0,
+   "conversions": 15, "click_through_conversions": 15, "view_through_conversions": 0,
+   "order_created_attributed_sales": 2700.0, "order_created_attributed_sales_currency": "BRL",
+   "reach": 5000, "frequency": 3.0}
+]}

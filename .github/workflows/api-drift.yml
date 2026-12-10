@@ -1,0 +1,34 @@
+name: Weekly OpenAI Ads API drift check
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare live contract with baseline
+        id: drift
+        run: |
+          set +e
+          python skill/chatgpt-ads-performance/scripts/check_api_drift.py > drift.txt 2>&1
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat drift.txt
+      - name: Open an issue when the API changed
+        if: steps.drift.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "OpenAI Ads API drift detected ($(date -u +%F))" \
+            --label "api-drift" --body-file drift.txt || \
+          gh issue create --title "OpenAI Ads API drift detected ($(date -u +%F))" --body-file drift.txt

@@ -1,0 +1,1823 @@
+{
+ "changelog_headings": [
+  "October 26, 2026",
+  "September 30th, 2026",
+  "September 10th, 2026",
+  "September 9th, 2026",
+  "August 25th, 2026",
+  "August 19th, 2026",
+  "July 16th, 2026",
+  "June 16th, 2026",
+  "June 11th, 2026",
+  "June 3rd, 2026"
+ ],
+ "checked_on": "2026-12-10",
+ "deprecated_properties": [
+  "InsightItemBody.attributed_sales_amount",
+  "InsightItemBody.attributed_sales_count",
+  "InsightItemBody.attributed_sales_currency",
+  "InsightItemBody.roas"
+ ],
+ "deprecation_notes": [
+  "Deprecated. ISO 4217 currency code for `attributed_sales_amount`. This is the ad account currency and is returned even when `attributed_sales_amount` is null. Use `order_created_attributed_sales_currency` instead. Scheduled for removal on August 17, 2026.",
+  "Deprecated. Number of attributed `order_created` and `subscription_created` events, including events without a reportable value. This field has no replacement. Scheduled for removal on August 17, 2026.",
+  "Deprecated. Return on ad spend from attributed `order_created` and `subscription_created` events, calculated using the unrounded attributed sales value divided by spend for the same insight row. Rounded to at most four decimal places. Returns null when attributed sales are unavailable or spend is no",
+  "Deprecated. Total value of attributed `order_created` and `subscription_created` events, normalized to the ad account currency. Negative event values are treated as zero. Returns 0 when there are no attributed events and null when at least one attributed event does not have a value that can be norma",
+  "On January 1, 2027, OpenAI will deprecate the Max Bid and Max CPC fields. Update your integration to use the new target fields before then."
+ ],
+ "enums": {
+  "ActivePausedArchivedStatusParam": [
+   "active",
+   "archived",
+   "paused"
+  ],
+  "ActivePausedStatusParam": [
+   "active",
+   "paused"
+  ],
+  "AdCreativeTypeParam": [
+   "chat_card",
+   "product_ad_template"
+  ],
+  "AdGroupItemIncludeParam": [
+   "serving_issues"
+  ],
+  "AdGroupServingIssueCode": [
+   "ad_account_brand_review_escalated_review",
+   "ad_account_brand_review_in_progress",
+   "ad_account_brand_review_missing_favicon",
+   "ad_account_brand_review_rejected",
+   "ad_account_budget_exhausted",
+   "ad_account_payment_method_missing_or_unauthorized",
+   "ad_account_persona_verification_not_approved",
+   "ad_account_persona_verification_step_up_required",
+   "ad_account_suspended",
+   "ad_account_threshold_payment_failed",
+   "ad_group_has_no_ads",
+   "ad_group_has_no_serving_ready_ads",
+   "ad_group_not_active",
+   "ad_in_review",
+   "campaign_budget_exhausted",
+   "campaign_ended",
+   "campaign_not_active",
+   "campaign_not_started",
+   "landing_page_crawl_issue",
+   "partial_serving_ad_in_review",
+   "partial_serving_landing_page_crawl_issue",
+   "partial_serving_review_not_approved",
+   "review_not_approved"
+  ],
+  "AdGroupsListIncludeParam": [
+   "serving_issues"
+  ],
+  "AdItemIncludeParam": [
+   "serving_issues"
+  ],
+  "AdServingIssueCode": [
+   "ad_account_brand_review_escalated_review",
+   "ad_account_brand_review_in_progress",
+   "ad_account_brand_review_missing_favicon",
+   "ad_account_brand_review_rejected",
+   "ad_account_budget_exhausted",
+   "ad_account_payment_method_missing_or_unauthorized",
+   "ad_account_persona_verification_not_approved",
+   "ad_account_persona_verification_step_up_required",
+   "ad_account_suspended",
+   "ad_account_threshold_payment_failed",
+   "ad_group_not_active",
+   "ad_in_review",
+   "ad_not_active",
+   "ad_over_18_only",
+   "advertiser_name_missing",
+   "campaign_budget_exhausted",
+   "campaign_ended",
+   "campaign_not_active",
+   "campaign_not_started",
+   "image_or_favicon_missing",
+   "landing_page_crawl_issue",
+   "policy_country_targeting_blocked",
+   "policy_country_targeting_limited",
+   "product_feed_id_missing",
+   "reserved_query_params_present",
+   "review_not_approved",
+   "target_url_invalid",
+   "title_missing"
+  ],
+  "AdSpecType": [
+   "chat_card",
+   "product_ad_template"
+  ],
+  "AdsListIncludeParam": [
+   "serving_issues"
+  ],
+  "AppealStatus": [
+   "approved",
+   "failed",
+   "rejected",
+   "requested",
+   "superseded"
+  ],
+  "AttributionTimeBasisParam": [
+   "ad_event_time",
+   "conversion_time"
+  ],
+  "BiddingStrategyTypeBody": [
+   "automated_bid",
+   "fixed_bid",
+   "maximize_clicks",
+   "maximize_conversions"
+  ],
+  "BiddingStrategyTypeParam": [
+   "fixed_bid",
+   "maximize_clicks",
+   "maximize_conversions",
+   "target_cpa",
+   "target_cpc"
+  ],
+  "BillingEventTypeParam": [
+   "click",
+   "impression"
+  ],
+  "CampaignBiddingTypeParam": [
+   "clicks",
+   "conversions",
+   "impressions"
+  ],
+  "CampaignBillingEventTypeParam": [
+   "click",
+   "impression"
+  ],
+  "CampaignGetItemIncludeParam": [
+   "serving_issues"
+  ],
+  "CampaignListIncludeParam": [
+   "serving_issues"
+  ],
+  "CampaignModeParam": [
+   "business_agent",
+   "product_feed",
+   "qualified_leads"
+  ],
+  "CampaignObjectiveParam": [
+   "clicks",
+   "conversions",
+   "reach"
+  ],
+  "CampaignPlatformParam": [
+   "android_app",
+   "android_web",
+   "desktop_web",
+   "ios_app",
+   "ios_web",
+   "web"
+  ],
+  "CampaignServingIssueCode": [
+   "ad_account_brand_review_escalated_review",
+   "ad_account_brand_review_in_progress",
+   "ad_account_brand_review_missing_favicon",
+   "ad_account_brand_review_rejected",
+   "ad_account_budget_exhausted",
+   "ad_account_payment_method_missing_or_unauthorized",
+   "ad_account_persona_verification_not_approved",
+   "ad_account_persona_verification_step_up_required",
+   "ad_account_suspended",
+   "ad_account_threshold_payment_failed",
+   "ad_group_has_no_ads",
+   "ad_group_not_active",
+   "ad_in_review",
+   "campaign_budget_exhausted",
+   "campaign_ended",
+   "campaign_has_no_ad_groups",
+   "campaign_has_no_serving_ready_ad_groups",
+   "campaign_not_active",
+   "campaign_not_started",
+   "landing_page_crawl_issue",
+   "partial_serving_ad_in_review",
+   "partial_serving_landing_page_crawl_issue",
+   "partial_serving_review_not_approved",
+   "product_feed_country_targeting_blocked",
+   "product_feed_country_targeting_limited",
+   "review_not_approved"
+  ],
+  "ClientDataSourceTypeParam": [
+   "web"
+  ],
+  "ConversionBreakdownParam": [
+   "country",
+   "device"
+  ],
+  "ConversionInsightsIncludeParam": [
+   "attributed_events"
+  ],
+  "ConversionTimeGranularityParam": [
+   "daily",
+   "none"
+  ],
+  "CustomAudienceIdentifierResolutionParam": [
+   "auto"
+  ],
+  "CustomAudienceIdentifierTypeParam": [
+   "email",
+   "email_sha256",
+   "gaid",
+   "phone",
+   "phone_number_sha256"
+  ],
+  "CustomAudienceIntendedUseParam": [
+   "bid_multiplier",
+   "exclusion",
+   "inclusion"
+  ],
+  "CustomAudienceMatchedCountGranularityParam": [
+   "granular"
+  ],
+  "HotelInsightsBreakdown": [
+   "ad",
+   "ad_group",
+   "campaign"
+  ],
+  "HotelInsightsGranularity": [
+   "daily",
+   "monthly",
+   "none"
+  ],
+  "HotelInsightsSortDirection": [
+   "asc",
+   "desc"
+  ],
+  "HotelInsightsSortField": [
+   "clicks",
+   "cpc",
+   "cpm",
+   "ctr",
+   "impressions",
+   "spend"
+  ],
+  "ListOrderParam": [
+   "asc",
+   "desc"
+  ],
+  "PartnerDataTypeParam": [
+   "identity_graph"
+  ],
+  "PartnerEligibilityJobStatus": [
+   "cancelled",
+   "cancelling",
+   "completed",
+   "expired",
+   "failed",
+   "partially_failed",
+   "pending",
+   "preparing",
+   "running"
+  ],
+  "PartnerEligibilityQueryStatus": [
+   "cancelled",
+   "evaluated",
+   "expired",
+   "failed",
+   "not_evaluable",
+   "pending"
+  ],
+  "ProductFeedSftpAuthenticationMethodParam": [
+   "password",
+   "ssh_key"
+  ],
+  "ProductFeedSftpAuthenticationMethodResource": [
+   "password",
+   "ssh_key"
+  ],
+  "ProductFeedUploadDiagnosticCodeResource": [
+   "invalid_gzip",
+   "invalid_sftp_directory_layout",
+   "invalid_value",
+   "missing_required_column",
+   "unsupported_file_type"
+  ],
+  "ProductFeedUploadDiagnosticSeverityResource": [
+   "error",
+   "warning"
+  ],
+  "ProductFeedUploadStatusResource": [
+   "completed",
+   "completed_with_errors",
+   "failed",
+   "processing",
+   "received",
+   "scanning",
+   "skipped"
+  ],
+  "ProductFeedsListIncludeParam": [
+   "item_count",
+   "product_count"
+  ],
+  "ProductSetFilterOperatorParam": [
+   "contains",
+   "gt",
+   "gte",
+   "in",
+   "lt",
+   "lte",
+   "not_contains",
+   "not_in",
+   "starts_with"
+  ],
+  "ReportingTimezoneParam": [
+   "UTC",
+   "account"
+  ],
+  "ReviewStatus": [
+   "approved",
+   "in_review",
+   "rejected"
+  ],
+  "ShoppingFeedInventoryTypeParam": [
+   "hotel",
+   "product"
+  ],
+  "TargetBiddingStrategyTypeBody": [
+   "target_cpa",
+   "target_cpc"
+  ],
+  "TestEventsMode": [
+   "exclude",
+   "include",
+   "only"
+  ],
+  "UploadBlobPurposeParam": [
+   "custom_audience"
+  ],
+  "UploadImagePurposeParam": [
+   "account_favicon"
+  ]
+ },
+ "operations": [
+  "DELETE /lead_sync_subscriptions/{subscription_id}",
+  "GET /ad_account",
+  "GET /ad_account/agent_insights",
+  "GET /ad_account/hotel_insights",
+  "GET /ad_account/hotel_insights/timeseries",
+  "GET /ad_account/insights",
+  "GET /ad_account/spend_limit_windows",
+  "GET /ad_accounts",
+  "GET /ad_groups",
+  "GET /ad_groups/{ad_group_id}",
+  "GET /ad_groups/{ad_group_id}/insights",
+  "GET /ads",
+  "GET /ads/{ad_id}",
+  "GET /ads/{ad_id}/insights",
+  "GET /ads/{ad_id}/landing_page_crawl",
+  "GET /audit_logs",
+  "GET /campaigns",
+  "GET /campaigns/{campaign_id}",
+  "GET /campaigns/{campaign_id}/insights",
+  "GET /conversions/event_settings",
+  "GET /conversions/events",
+  "GET /conversions/pixels",
+  "GET /custom_audiences",
+  "GET /custom_audiences/{custom_audience_id}",
+  "GET /custom_audiences/{custom_audience_id}/operations",
+  "GET /custom_audiences/{custom_audience_id}/operations/{operation_id}",
+  "GET /feeds",
+  "GET /feeds/uploads",
+  "GET /feeds/{feed_id}/settings",
+  "GET /feeds/{feed_id}/sftp_access",
+  "GET /geo_lookup/search",
+  "GET /lead_sync_subscriptions",
+  "GET /lead_sync_subscriptions/{subscription_id}",
+  "GET /me",
+  "GET /partner_data/uploads/{upload_id}",
+  "GET /sandbox/ad_eligibility_jobs/{batch_id}",
+  "GET /sandbox/ad_eligibility_jobs/{batch_id}/results",
+  "PATCH /feeds/{feed_id}/products",
+  "PATCH /feeds/{feed_id}/settings",
+  "POST /ad_account/activate",
+  "POST /ad_account/brand",
+  "POST /ad_account/daily_spend_limit",
+  "POST /ad_account/daily_spend_limit/delete",
+  "POST /ad_account/pause",
+  "POST /ad_account/spend_limit_windows",
+  "POST /ad_account/spend_limit_windows/{window_id}",
+  "POST /ad_account/spend_limit_windows/{window_id}/delete",
+  "POST /ad_account_creation_sessions",
+  "POST /ad_groups",
+  "POST /ad_groups/{ad_group_id}",
+  "POST /ad_groups/{ad_group_id}/activate",
+  "POST /ad_groups/{ad_group_id}/archive",
+  "POST /ad_groups/{ad_group_id}/pause",
+  "POST /ads",
+  "POST /ads/{ad_id}",
+  "POST /ads/{ad_id}/activate",
+  "POST /ads/{ad_id}/archive",
+  "POST /ads/{ad_id}/pause",
+  "POST /ads/{ad_id}/preview",
+  "POST /api_keys",
+  "POST /campaigns",
+  "POST /campaigns/{campaign_id}",
+  "POST /campaigns/{campaign_id}/activate",
+  "POST /campaigns/{campaign_id}/archive",
+  "POST /campaigns/{campaign_id}/pause",
+  "POST /conversions/api_keys",
+  "POST /conversions/event_settings",
+  "POST /conversions/insights",
+  "POST /conversions/pixels",
+  "POST /custom_audiences",
+  "POST /custom_audiences/merge",
+  "POST /custom_audiences/{custom_audience_id}/add",
+  "POST /custom_audiences/{custom_audience_id}/archive",
+  "POST /custom_audiences/{custom_audience_id}/operations/{operation_id}/cancel",
+  "POST /custom_audiences/{custom_audience_id}/operations/{operation_id}/resume",
+  "POST /custom_audiences/{custom_audience_id}/remove",
+  "POST /custom_audiences/{custom_audience_id}/replace",
+  "POST /feeds",
+  "POST /feeds/{feed_id}/archive",
+  "POST /feeds/{feed_id}/products/query",
+  "POST /feeds/{feed_id}/sftp_access",
+  "POST /feeds/{feed_id}/sftp_access/activate",
+  "POST /feeds/{feed_id}/sftp_access/pause",
+  "POST /lead_sync_subscriptions",
+  "POST /partner_data/uploads",
+  "POST /sandbox/ad_eligibility_jobs",
+  "POST /sandbox/ad_eligibility_jobs/{batch_id}/cancel",
+  "POST /upload",
+  "POST /uploads"
+ ],
+ "properties": {
+  "AcceptedPartnerEligibilityJobResource": [
+   "ad_account_id",
+   "association_id",
+   "batch_id",
+   "campaign_id",
+   "cancelled_count",
+   "completed_count",
+   "execution_deadline",
+   "expired_count",
+   "failed_count",
+   "result_expires_at",
+   "results_available",
+   "retry_after_seconds",
+   "schema_version",
+   "status",
+   "total_count"
+  ],
+  "AccountIntegrityReviewBody": [
+   "details",
+   "review"
+  ],
+  "AccountIntegrityReviewDetailsBody": [
+   "decision",
+   "reason",
+   "status_updated_at"
+  ],
+  "ActivateCampaignBody": [
+   "review_resume_confirmation_id"
+  ],
+  "AdAccountCreationSessionResource": [
+   "expires_in",
+   "url"
+  ],
+  "AdAccountDailySpendLimitBody": [
+   "amount_micros",
+   "end_date",
+   "next_reset",
+   "remaining_micros",
+   "spend_as_of",
+   "spent_micros",
+   "start_date",
+   "status",
+   "timezone",
+   "window_id"
+  ],
+  "AdAccountDailySpendLimitChangeResource": [
+   "spend_limits"
+  ],
+  "AdAccountResource": [
+   "account_integrity_review",
+   "account_name",
+   "brand_name",
+   "creative_optimization_opt_in",
+   "currency_code",
+   "id",
+   "legal_name",
+   "name",
+   "preview_url",
+   "review",
+   "status",
+   "timezone",
+   "url"
+  ],
+  "AdAccountSpendLimitWindowBody": [
+   "amount_micros",
+   "can_delete",
+   "can_edit",
+   "can_edit_start_date",
+   "end_date",
+   "io_id",
+   "name",
+   "spent_micros",
+   "start_date",
+   "status",
+   "window_id"
+  ],
+  "AdAccountSpendLimitWindowsListResource": [
+   "can_create_daily_limit",
+   "can_manage_spend_limits",
+   "daily_limit",
+   "daily_limits",
+   "data",
+   "earliest_daily_start_date",
+   "earliest_dated_start_date",
+   "evaluated_at",
+   "object",
+   "revision"
+  ],
+  "AdAccountsResource": [
+   "data",
+   "first_id",
+   "has_more",
+   "last_id",
+   "object"
+  ],
+  "AdAppealBody": [
+   "advertiser_statement",
+   "requested_at",
+   "resolved_at",
+   "status"
+  ],
+  "AdCollectionImageBody": [
+   "file_id",
+   "image_url",
+   "item_id"
+  ],
+  "AdGroupItemBody": [
+   "advertiser_phone_verification_required",
+   "bidding_config",
+   "context_hints",
+   "created_at",
+   "description",
+   "enable_dynamic_creative",
+   "geographic_targeting_blocked",
+   "id",
+   "landing_page_configuration",
+   "name",
+   "product_set",
+   "serving_issues",
+   "status",
+   "updated_at"
+  ],
+  "AdGroupServingIssueBody": [
+   "code"
+  ],
+  "AdGroupsResource": [
+   "data",
+   "first_id",
+   "has_more",
+   "last_id",
+   "object"
+  ],
+  "AdImageCropBody": [
+   "height",
+   "width",
+   "x",
+   "y"
+  ],
+  "AdImageCropParams": [
+   "height",
+   "width",
+   "x",
+   "y"
+  ],
+  "AdItemBody": [
+   "advertiser_phone_verification_required",
+   "appeal",
+   "created_at",
+   "creative",
+   "geographic_targeting_blocked",
+   "id",
+   "landing_page_configuration",
+   "name",
+   "review",
+   "review_status",
+   "serving_issues",
+   "status",
+   "updated_at"
+  ],
+  "AdPreviewItemBody": [
+   "body"
+  ],
+  "AdPreviewResource": [
+   "data"
+  ],
+  "AdServingIssueBody": [
+   "can_resolve_by_changing_countries",
+   "code"
+  ],
+  "AdsOAuthMeResource": [
+   "display_name",
+   "id"
+  ],
+  "AdsResource": [
+   "data",
+   "first_id",
+   "has_more",
+   "last_id",
+   "object"
+  ],
+  "AgentNumericInsightsResource": [
+   "average_turns_per_conversation",
+   "capture_coverage",
+   "conversations",
+   "coverage_status",
+   "data_available_from",
+   "expected_hours",
+   "observed_hours",
+   "report_date",
+   "return_visits",
+   "total_user_turns",
+   "turn_metric_version",
+   "window_days",
+   "window_end",
+   "window_start"
+  ],
+  "AgentNumericReturnVisitsBody": [
+   "evaluable_conversations",
+   "events",
+   "metric_version",
+   "revisited_conversations",
+   "unknown_conversations"
+  ],
+  "ArchivedProductFeedResource": [
+   "archived_at",
+   "feed_id"
+  ],
+  "AttributedEventRowBody": [
+   "attributed_event_count",
+   "attributed_event_value_amount",
+   "attributed_event_value_count",
+   "attributed_event_value_currency",
+   "click_through_conversions",
+   "conversion_event_setting_breakdowns",
+   "country",
+   "date",
+   "device",
+   "entity_id",
+   "event_kind",
+   "event_name",
+   "view_through_conversions"
+  ],
+  "AuditLogItemBody": [
+   "actor_id",
+   "actor_type",
+   "ad_group_id",
+   "audit_log_type",
+   "campaign_id",
+   "changes",
+   "hierarchy_info",
+   "id",
+   "item_name",
+   "obj_id",
+   "obj_type",
+   "ts"
+  ],
+  "BiddingConfigBody": [
+   "billing_event_type",
+   "custom_audience_bid_multipliers",
+   "max_bid_micros",
+   "strategy",
+   "target_micros",
+   "target_strategy"
+  ],
+  "BiddingConfigParams": [
+   "billing_event_type",
+   "custom_audience_bid_multipliers",
+   "max_bid_micros",
+   "strategy",
+   "target_micros"
+  ],
+  "BudgetBody": [
+   "daily_spend_limit_micros",
+   "lifetime_spend_limit_micros"
+  ],
+  "BudgetParams": [
+   "daily_spend_limit_micros",
+   "lifetime_spend_limit_micros"
+  ],
+  "CampaignItemBody": [
+   "advertiser_phone_verification_required",
+   "agent_destination_id",
+   "bidding_type",
+   "billing_event_type",
+   "budget",
+   "business_agent_id",
+   "conversion_event_setting_ids",
+   "created_at",
+   "description",
+   "enable_dynamic_creative",
+   "end_time",
+   "geographic_targeting_blocked",
+   "id",
+   "landing_page_configuration",
+   "managed_optimization_goal",
+   "mode",
+   "name",
+   "objective",
+   "product_feed_id",
+   "review_resume_confirmation",
+   "serving_issues",
+   "start_time",
+   "status",
+   "targeting",
+   "updated_at"
+  ],
+  "CampaignServingIssueBody": [
+   "code"
+  ],
+  "CampaignsResource": [
+   "data",
+   "first_id",
+   "has_more",
+   "last_id",
+   "object"
+  ],
+  "ClientDataSourceItemResource": [
+   "client_type",
+   "id",
+   "name",
+   "pixel_id"
+  ],
+  "ConversationalBottomOtmSpecBody": [
+   "body",
+   "file_id",
+   "image_crop",
+   "image_url",
+   "images",
+   "price",
+   "target_url",
+   "title",
+   "type"
+  ],
+  "ConversionApiKeyResource": [
+   "api_key",
+   "name"
+  ],
+  "ConversionEventBody": [
+   "action_source",
+   "api_channel",
+   "custom_event_name",
+   "data_source_id",
+   "event_data_json",
+   "event_timestamp_ms",
+   "event_type",
+   "received_at_ms",
+   "test_session_id"
+  ],
+  "ConversionEventSettingBreakdownBody": [
+   "click_through_conversions",
+   "conversion_event_setting_id",
+   "view_through_conversions"
+  ],
+  "ConversionEventSettingCampaignBody": [
+   "id",
+   "name"
+  ],
+  "ConversionEventSettingItemResource": [
+   "ad_account_id",
+   "archived",
+   "attribution_window_days",
+   "campaigns",
+   "custom_event_name",
+   "event_type",
+   "id",
+   "name",
+   "source_ids",
+   "sources",
+   "version"
+  ],
+  "ConversionEventSettingSourceBody": [
+   "id",
+   "name"
+  ],
+  "ConversionEventsResource": [
+   "data",
+   "object"
+  ],
+  "ConversionSummaryRowBody": [
+   "attributed_events",
+   "click_through_conversions",
+   "conversions",
+   "country",
+   "date",
+   "device",
+   "entity_id",
+   "order_created_attributed_sales",
+   "order_created_attributed_sales_currency",
+   "view_through_conversions"
+  ],
+  "ConversionSummaryRowsResource": [
+   "account_currency",
+   "count",
+   "data",
+   "object"
+  ],
+  "CreateAdAccountCreationSessionBody": [
+   "return_uri",
+   "state"
+  ],
+  "CreateAdAccountSpendLimitWindowBody": [
+   "amount_micros",
+   "end_date",
+   "io_id",
+   "name",
+   "start_date"
+  ],
+  "CreateAdBody": [
+   "ad_group_id",
+   "creative",
+   "landing_page_configuration",
+   "name",
+   "status"
+  ],
+  "CreateAdCreativeParams": [
+   "body",
+   "file_id",
+   "file_ids",
+   "image_crop",
+   "price",
+   "target_url",
+   "title",
+   "type"
+  ],
+  "CreateAdGroupBody": [
+   "bidding_config",
+   "campaign_id",
+   "context_hints",
+   "description",
+   "enable_dynamic_creative",
+   "landing_page_configuration",
+   "name",
+   "product_set",
+   "status"
+  ],
+  "CreateApiKeyBody": [
+   "key_name"
+  ],
+  "CreateApiKeyResource": [
+   "api_key",
+   "api_key_id",
+   "api_organization_id",
+   "service_account_id"
+  ],
+  "CreateCampaignBody": [
+   "bidding_type",
+   "billing_event_type",
+   "budget",
+   "business_agent_id",
+   "conversion_event_setting_ids",
+   "description",
+   "enable_dynamic_creative",
+   "end_time",
+   "landing_page_configuration",
+   "mode",
+   "name",
+   "objective",
+   "product_feed_id",
+   "start_time",
+   "status",
+   "targeting"
+  ],
+  "CreateConversionApiKeyBody": [
+   "name"
+  ],
+  "CreateConversionEventSettingBody": [
+   "attribution_window_days",
+   "custom_event_name",
+   "event_type",
+   "name",
+   "source_ids"
+  ],
+  "CreateConversionSourceBody": [
+   "client_type",
+   "name"
+  ],
+  "CreateCustomAudienceBody": [
+   "description",
+   "file_id",
+   "file_size",
+   "filename",
+   "identifier_resolution",
+   "identifier_type",
+   "mimetype",
+   "name"
+  ],
+  "CreateLeadSyncSubscriptionBody": [
+   "ad_account_id",
+   "destination_url",
+   "signing_secret"
+  ],
+  "CreatePartnerDataUploadBody": [
+   "data_type",
+   "file_name",
+   "file_size_bytes",
+   "sha256",
+   "snapshot_date"
+  ],
+  "CreatePartnerDataUploadResource": [
+   "completed_at",
+   "created_at",
+   "data_type",
+   "file_name",
+   "file_size_bytes",
+   "sha256",
+   "snapshot_date",
+   "status",
+   "upload_headers",
+   "upload_id",
+   "upload_method",
+   "upload_url",
+   "upload_url_expires_at"
+  ],
+  "CreateProductFeedBody": [
+   "countries",
+   "name"
+  ],
+  "CreatedLeadSyncSubscriptionResource": [
+   "object",
+   "signing_secret",
+   "status",
+   "subscription_id"
+  ],
+  "CustomAudienceBidMultiplierBody": [
+   "bid_multiplier_micros",
+   "custom_audience_id"
+  ],
+  "CustomAudienceBidMultiplierParams": [
+   "bid_multiplier_micros",
+   "custom_audience_id"
+  ],
+  "CustomAudienceInlineIdentifierParams": [
+   "identifier",
+   "identifier_type"
+  ],
+  "CustomAudienceItemBody": [
+   "created_at",
+   "description",
+   "hash_spec_version",
+   "id",
+   "invalid_identifier_count_range",
+   "matched_identifier_count_range",
+   "matched_user_count_range",
+   "membership_revision",
+   "name",
+   "status",
+   "updated_at",
+   "uploaded_identifier_count_range"
+  ],
+  "CustomAudienceMembershipMutationBody": [
+   "expected_revision",
+   "file_id",
+   "identifier_resolution",
+   "identifier_type",
+   "identifiers"
+  ],
+  "CustomAudienceMembershipOperationBody": [
+   "custom_audience_id",
+   "failure_reason",
+   "operation",
+   "operation_id",
+   "status"
+  ],
+  "CustomAudienceMembershipOperationFailureReasonBody": [
+   "code",
+   "message"
+  ],
+  "CustomAudienceMembershipOperationsResource": [
+   "data",
+   "has_more",
+   "next_cursor",
+   "object"
+  ],
+  "CustomAudiencesResource": [
+   "data",
+   "first_id",
+   "has_more",
+   "last_id",
+   "object",
+   "policy_revision"
+  ],
+  "DeleteAdAccountDailySpendLimitBody": [
+   "expected_revision",
+   "window_id"
+  ],
+  "DeleteAdAccountSpendLimitWindowResource": [
+   "deleted",
+   "object",
+   "window_id"
+  ],
+  "DeletedLeadSyncSubscriptionResource": [
+   "deleted",
+   "object",
+   "status",
+   "subscription_id"
+  ],
+  "GeoLookupEntry": [
+   "canonical_name",
+   "country_code",
+   "id",
+   "name",
+   "parent_country",
+   "parent_id",
+   "region_code",
+   "type"
+  ],
+  "GeoLookupSearchResource": [
+   "count",
+   "query",
+   "results"
+  ],
+  "HotelInsightRowBody": [
+   "ad_group_id",
+   "ad_id",
+   "campaign_id",
+   "clicks",
+   "cpc",
+   "cpm",
+   "ctr",
+   "data_status",
+   "date",
+   "hotel_base_price",
+   "hotel_brand",
+   "hotel_category",
+   "hotel_city",
+   "hotel_clicks",
+   "hotel_country_code",
+   "hotel_cpc",
+   "hotel_cpm",
+   "hotel_ctr",
+   "hotel_description",
+   "hotel_impressions",
+   "hotel_name",
+   "hotel_primary_image_url",
+   "hotel_region",
+   "hotel_spend",
+   "hotel_star_rating",
+   "hotel_url",
+   "impressions",
+   "inventory_feed_id",
+   "inventory_item_id",
+   "inventory_type",
+   "month",
+   "schema_profile",
+   "spend"
+  ],
+  "HotelInsightsCoverageBody": [
+   "availability",
+   "estimated_from_hour_utc",
+   "estimated_tail_unconfirmed",
+   "estimated_through_exclusive_utc",
+   "has_retention_gap",
+   "includes_pre_v3_interval",
+   "missing_settled_watermark",
+   "retention_start_date",
+   "settled_through_hour_utc"
+  ],
+  "HotelInsightsResource": [
+   "count",
+   "coverage",
+   "data",
+   "has_more",
+   "last_id",
+   "object",
+   "timezone",
+   "total_count"
+  ],
+  "HotelInsightsTimeseriesResource": [
+   "count",
+   "coverage",
+   "data",
+   "object",
+   "timezone"
+  ],
+  "HotelInsightsTimeseriesRowBody": [
+   "clicks",
+   "cpc",
+   "cpm",
+   "ctr",
+   "data_status",
+   "date",
+   "impressions",
+   "spend"
+  ],
+  "InsightItemBody": [
+   "ad_account_budget_daily",
+   "ad_account_budget_lifetime",
+   "ad_account_click_frequency",
+   "ad_account_click_reach",
+   "ad_account_clicks",
+   "ad_account_cost_per_1000_reached",
+   "ad_account_cpc",
+   "ad_account_cpm",
+   "ad_account_ctr",
+   "ad_account_frequency",
+   "ad_account_id",
+   "ad_account_impression_frequency",
+   "ad_account_impression_reach",
+   "ad_account_impressions",
+   "ad_account_name",
+   "ad_account_reach",
+   "ad_account_spend",
+   "ad_account_spend_micros",
+   "ad_account_total_frequency",
+   "ad_account_total_reach",
+   "ad_account_unique_cpc",
+   "ad_account_unique_ctr",
+   "ad_account_url",
+   "ad_click_frequency",
+   "ad_click_reach",
+   "ad_clicks",
+   "ad_copy",
+   "ad_cost_per_1000_reached",
+   "ad_cpc",
+   "ad_cpm",
+   "ad_ctr",
+   "ad_frequency",
+   "ad_group_click_frequency",
+   "ad_group_click_reach",
+   "ad_group_clicks",
+   "ad_group_cost_per_1000_reached",
+   "ad_group_cpc",
+   "ad_group_cpm",
+   "ad_group_ctr",
+   "ad_group_description",
+   "ad_group_frequency",
+   "ad_group_id",
+   "ad_group_impression_frequency",
+   "ad_group_impression_reach",
+   "ad_group_impressions",
+   "ad_group_name",
+   "ad_group_reach",
+   "ad_group_spend",
+   "ad_group_spend_micros",
+   "ad_group_status",
+   "ad_group_total_frequency",
+   "ad_group_total_reach",
+   "ad_group_unique_cpc",
+   "ad_group_unique_ctr",
+   "ad_id",
+   "ad_impression_frequency",
+   "ad_impression_reach",
+   "ad_impressions",
+   "ad_link",
+   "ad_name",
+   "ad_reach",
+   "ad_review_status",
+   "ad_spend",
+   "ad_spend_micros",
+   "ad_status",
+   "ad_title",
+   "ad_total_frequency",
+   "ad_total_reach",
+   "ad_unique_cpc",
+   "ad_unique_ctr",
+   "ad_view_time_status",
+   "attributed_sales_amount",
+   "attributed_sales_count",
+   "attributed_sales_currency",
+   "avg_measured_ad_view_time_seconds",
+   "campaign_budget_daily",
+   "campaign_budget_lifetime",
+   "campaign_click_frequency",
+   "campaign_click_reach",
+   "campaign_clicks",
+   "campaign_cost_per_1000_reached",
+   "campaign_cpc",
+   "campaign_cpm",
+   "campaign_ctr",
+   "campaign_description",
+   "campaign_end_time",
+   "campaign_frequency",
+   "campaign_id",
+   "campaign_impression_frequency",
+   "campaign_impression_reach",
+   "campaign_impressions",
+   "campaign_name",
+   "campaign_reach",
+   "campaign_spend",
+   "campaign_spend_micros",
+   "campaign_start_time",
+   "campaign_status",
+   "campaign_total_frequency",
+   "campaign_total_reach",
+   "campaign_unique_cpc",
+   "campaign_unique_ctr",
+   "carousel_product_card_clicks",
+   "carousel_product_card_impressions",
+   "click_frequency",
+   "click_reach",
+   "click_through_conversions",
+   "clicks",
+   "conversions",
+   "cost_per_1000_reached",
+   "country_click_frequency",
+   "country_click_reach",
+   "country_clicks",
+   "country_cost_per_1000_reached",
+   "country_cpc",
+   "country_cpm",
+   "country_ctr",
+   "country_frequency",
+   "country_impression_frequency",
+   "country_impression_reach",
+   "country_impressions",
+   "country_name",
+   "country_reach",
+   "country_spend",
+   "country_spend_micros",
+   "country_total_frequency",
+   "country_total_reach",
+   "country_unique_cpc",
+   "country_unique_ctr",
+   "cpa",
+   "cpc",
+   "cpm",
+   "ctr",
+   "data_status",
+   "device_click_frequency",
+   "device_click_reach",
+   "device_clicks",
+   "device_cost_per_1000_reached",
+   "device_cpc",
+   "device_cpm",
+   "device_ctr",
+   "device_frequency",
+   "device_impression_frequency",
+   "device_impression_reach",
+   "device_impressions",
+   "device_reach",
+   "device_spend",
+   "device_spend_micros",
+   "device_total_frequency",
+   "device_total_reach",
+   "device_type",
+   "device_unique_cpc",
+   "device_unique_ctr",
+   "end_time",
+   "frequency",
+   "hotel_base_price",
+   "hotel_brand",
+   "hotel_category",
+   "hotel_city",
+   "hotel_clicks",
+   "hotel_conversion_status",
+   "hotel_conversion_unavailable_reason",
+   "hotel_country_code",
+   "hotel_cpc",
+   "hotel_cpm",
+   "hotel_ctr",
+   "hotel_description",
+   "hotel_impressions",
+   "hotel_name",
+   "hotel_primary_image_url",
+   "hotel_region",
+   "hotel_spend",
+   "hotel_star_rating",
+   "hotel_url",
+   "id",
+   "impression_frequency",
+   "impression_reach",
+   "impressions",
+   "inventory_feed_id",
+   "inventory_item_id",
+   "inventory_type",
+   "item_id",
+   "order_created_attributed_sales",
+   "order_created_attributed_sales_currency",
+   "order_created_roas",
+   "platform",
+   "platform_click_frequency",
+   "platform_click_reach",
+   "platform_clicks",
+   "platform_cost_per_1000_reached",
+   "platform_cpc",
+   "platform_cpm",
+   "platform_ctr",
+   "platform_frequency",
+   "platform_impression_frequency",
+   "platform_impression_reach",
+   "platform_impressions",
+   "platform_reach",
+   "platform_spend",
+   "platform_spend_micros",
+   "platform_total_frequency",
+   "platform_total_reach",
+   "platform_unique_cpc",
+   "platform_unique_ctr",
+   "post_click_cvr",
+   "product_availability",
+   "product_body",
+   "product_brand",
+   "product_clicks",
+   "product_cpc",
+   "product_cpm",
+   "product_ctr",
+   "product_description",
+   "product_feed_id",
+   "product_image_url",
+   "product_impressions",
+   "product_price",
+   "product_seller_name",
+   "product_spend",
+   "product_spend_micros",
+   "product_target_url",
+   "product_title",
+   "reach",
+   "readable_time",
+   "roas",
+   "schema_profile",
+   "spend",
+   "spend_micros",
+   "start_time",
+   "timezone",
+   "total_frequency",
+   "total_reach",
+   "unique_cpc",
+   "unique_ctr",
+   "view_through_conversions"
+  ],
+  "InsightsResource": [
+   "count",
+   "coverage",
+   "data",
+   "first_id",
+   "has_more",
+   "last_id",
+   "object",
+   "timezone",
+   "total_count"
+  ],
+  "LandingPageConfigurationBody": [
+   "query_string_template"
+  ],
+  "LandingPageConfigurationParams": [
+   "query_string_template"
+  ],
+  "LandingPageCrawlerPublicEvidenceResource": [
+   "captured_at",
+   "crawl_profile",
+   "failure_code",
+   "final_url",
+   "robots_txt_allowed",
+   "robots_txt_reason",
+   "robots_txt_url",
+   "screenshot_url",
+   "snapshot_id",
+   "source_url",
+   "status",
+   "user_agent"
+  ],
+  "LeadSyncSubscriptionListItemBody": [
+   "object",
+   "status",
+   "subscription_id"
+  ],
+  "LeadSyncSubscriptionResource": [
+   "object",
+   "status",
+   "subscription_id"
+  ],
+  "LeadSyncSubscriptionsResource": [
+   "data",
+   "first_id",
+   "has_more",
+   "last_id",
+   "object"
+  ],
+  "LeadSyncWebhookData": [
+   "ad_account_id",
+   "ad_group_id",
+   "ad_id",
+   "campaign_id",
+   "form_id",
+   "form_revision_id",
+   "is_test",
+   "lead_id",
+   "responses",
+   "submitted_at"
+  ],
+  "LeadSyncWebhookEvent": [
+   "created_at",
+   "data",
+   "id",
+   "object",
+   "subscription_id",
+   "synthetic",
+   "type"
+  ],
+  "LeadSyncWebhookMultipleChoiceResponse": [
+   "field_id",
+   "field_type",
+   "label",
+   "option"
+  ],
+  "LeadSyncWebhookOption": [
+   "id",
+   "label"
+  ],
+  "LeadSyncWebhookScalarResponse": [
+   "field_id",
+   "field_type",
+   "label",
+   "value"
+  ],
+  "ListAuditLogsResource": [
+   "data",
+   "first_id",
+   "has_more",
+   "last_id",
+   "object"
+  ],
+  "ListClientDataSourceItemsResource": [
+   "data",
+   "first_id",
+   "has_more",
+   "last_id",
+   "object"
+  ],
+  "ListConversionEventSettingsResource": [
+   "data",
+   "first_id",
+   "has_more",
+   "last_id",
+   "object"
+  ],
+  "ListProductFeedBody": [
+   "campaign_count",
+   "countries",
+   "created_at",
+   "currencies",
+   "feed_id",
+   "hosted_url_configured",
+   "inventory_type",
+   "is_shopify_managed",
+   "item_count",
+   "name",
+   "product_count",
+   "ready_count",
+   "schema_profile",
+   "sftp_configured",
+   "updated_at"
+  ],
+  "ListProductFeedUploadsResource": [
+   "first_id",
+   "has_more",
+   "last_id",
+   "latest_uploads",
+   "truncated",
+   "uploads"
+  ],
+  "ListProductFeedsResource": [
+   "data",
+   "first_id",
+   "has_more",
+   "last_id",
+   "object"
+  ],
+  "MergeCustomAudiencesBody": [
+   "custom_audience_ids",
+   "name"
+  ],
+  "PartnerDataUploadResource": [
+   "completed_at",
+   "created_at",
+   "data_type",
+   "file_name",
+   "file_size_bytes",
+   "sha256",
+   "snapshot_date",
+   "status",
+   "upload_id"
+  ],
+  "PartnerEligibilityContextParams": [
+   "country_code",
+   "locale",
+   "region_code"
+  ],
+  "PartnerEligibilityQueryParams": [
+   "prompt",
+   "query_id"
+  ],
+  "PartnerEligibilityQueryResultBody": [
+   "assistant_response",
+   "eligible",
+   "query_id",
+   "retryable",
+   "status"
+  ],
+  "PartnerEligibilityResultsResource": [
+   "batch_id",
+   "next_offset",
+   "results",
+   "schema_version"
+  ],
+  "PatchProductFeedProductsBody": [
+   "products"
+  ],
+  "PatchProductFeedSettingsBody": [
+   "is_full_refresh",
+   "is_search_eligible_respected",
+   "name"
+  ],
+  "PostConversionInsightsBody": [
+   "aggregation_level",
+   "attribution_time_basis",
+   "attribution_window_days",
+   "breakdown",
+   "entity_ids",
+   "event_names",
+   "group_by_entity",
+   "include",
+   "include_zero_rows",
+   "time_granularity",
+   "time_ranges",
+   "view_through_attribution_window_days"
+  ],
+  "PostProductFeedSftpAccessBody": [
+   "authentication_method",
+   "ssh_public_key"
+  ],
+  "ProductFeedDeltaAvailabilityBodyParam": [
+   "available",
+   "status"
+  ],
+  "ProductFeedDeltaPriceBodyParam": [
+   "amount",
+   "currency"
+  ],
+  "ProductFeedDeltaProductBodyParam": [
+   "id",
+   "variants"
+  ],
+  "ProductFeedDeltaResource": [
+   "accepted",
+   "id"
+  ],
+  "ProductFeedDeltaVariantBodyParam": [
+   "availability",
+   "description",
+   "id",
+   "image_url",
+   "price",
+   "sale_price_end_date",
+   "sale_price_start_date",
+   "title",
+   "url"
+  ],
+  "ProductFeedProductBody": [
+   "availability",
+   "body",
+   "brand",
+   "filter_values",
+   "image_url",
+   "item_id",
+   "offer_id",
+   "price",
+   "product_id",
+   "target_url",
+   "title",
+   "variant"
+  ],
+  "ProductFeedResource": [
+   "countries",
+   "created_at",
+   "currencies",
+   "feed_id",
+   "name",
+   "updated_at"
+  ],
+  "ProductFeedSettingsResource": [
+   "countries",
+   "feed_id",
+   "is_full_refresh",
+   "is_search_eligible_respected",
+   "name"
+  ],
+  "ProductFeedSftpAccessCredentialsResource": [
+   "authentication_method",
+   "connection_uri",
+   "enabled",
+   "password"
+  ],
+  "ProductFeedSftpAccessResource": [
+   "authentication_method",
+   "connection_uri",
+   "enabled"
+  ],
+  "ProductFeedUploadBody": [
+   "completed_at",
+   "diagnostics",
+   "feed_id",
+   "inventory_type",
+   "rows_accepted",
+   "rows_ads_eligible",
+   "rows_rejected",
+   "schema_profile",
+   "status",
+   "upload_id",
+   "uploaded_at"
+  ],
+  "ProductFeedUploadDiagnosticBody": [
+   "code",
+   "field",
+   "rows_affected",
+   "severity"
+  ],
+  "ProductSetBody": [
+   "filters",
+   "product_feed_id"
+  ],
+  "ProductSetFilterBody": [
+   "field",
+   "operator",
+   "values"
+  ],
+  "ProductSetFilterParams": [
+   "field",
+   "operator",
+   "values"
+  ],
+  "ProductSetParams": [
+   "filters",
+   "product_feed_id"
+  ],
+  "QueryProductFeedProductsBody": [
+   "after",
+   "filters",
+   "limit",
+   "target_country"
+  ],
+  "QueryProductFeedProductsResource": [
+   "data",
+   "first_id",
+   "has_more",
+   "last_id",
+   "matched_count",
+   "object",
+   "total_count"
+  ],
+  "ReplaceCustomAudienceMembersBody": [
+   "expected_revision",
+   "file_id",
+   "file_size",
+   "filename",
+   "identifier_resolution",
+   "identifier_type",
+   "mimetype"
+  ],
+  "ReviewBody": [
+   "reason",
+   "screenshot_url",
+   "status"
+  ],
+  "ReviewResumeConfirmationBody": [
+   "episode_id",
+   "reason",
+   "required_at",
+   "system_paused"
+  ],
+  "SetAdAccountDailySpendLimitBody": [
+   "amount_micros",
+   "end_date",
+   "expected_revision",
+   "start_date",
+   "window_id"
+  ],
+  "SubmitPartnerEligibilityJobBody": [
+   "ad_account_id",
+   "association_id",
+   "campaign_id",
+   "consent_revision",
+   "enrollment_generation",
+   "evaluation_context",
+   "queries",
+   "schema_version"
+  ],
+  "TargetingBody": [
+   "custom_audiences",
+   "excluded_custom_audiences",
+   "excluded_locations",
+   "locations",
+   "platforms"
+  ],
+  "TargetingCustomAudiencesBody": [
+   "ids"
+  ],
+  "TargetingCustomAudiencesParams": [
+   "ids"
+  ],
+  "TargetingGeoLocationBody": [
+   "country_code",
+   "id",
+   "name",
+   "region_code",
+   "type"
+  ],
+  "TargetingGeoLocationParams": [
+   "country_code",
+   "id",
+   "name",
+   "region_code",
+   "type"
+  ],
+  "TargetingGeoLocationsBody": [
+   "countries",
+   "include"
+  ],
+  "TargetingGeoLocationsParams": [
+   "countries",
+   "include"
+  ],
+  "TargetingParams": [
+   "custom_audiences",
+   "excluded_custom_audiences",
+   "excluded_locations",
+   "locations",
+   "platforms"
+  ],
+  "TargetingPlatformsBody": [
+   "included"
+  ],
+  "TargetingPlatformsParams": [
+   "included"
+  ],
+  "UpdateAdAccountBody": [
+   "account_name",
+   "brand_name",
+   "favicon_file_id",
+   "legal_name",
+   "name",
+   "url"
+  ],
+  "UpdateAdAccountSpendLimitWindowBody": [
+   "amount_micros",
+   "end_date",
+   "io_id",
+   "name",
+   "start_date"
+  ],
+  "UpdateAdBody": [
+   "creative",
+   "landing_page_configuration",
+   "name",
+   "status"
+  ],
+  "UpdateAdCreativeParams": [
+   "body",
+   "file_id",
+   "file_ids",
+   "image_crop",
+   "price",
+   "target_url",
+   "title",
+   "type"
+  ],
+  "UpdateAdGroupBody": [
+   "bidding_config",
+   "context_hints",
+   "description",
+   "enable_dynamic_creative",
+   "landing_page_configuration",
+   "name",
+   "product_set",
+   "status"
+  ],
+  "UpdateCampaignBody": [
+   "agent_destination_id",
+   "budget",
+   "conversion_event_setting_ids",
+   "description",
+   "enable_dynamic_creative",
+   "end_time",
+   "landing_page_configuration",
+   "name",
+   "start_time",
+   "status",
+   "targeting"
+  ],
+  "UploadBlobBody": [
+   "file",
+   "purpose"
+  ],
+  "UploadBlobResource": [
+   "file_id"
+  ],
+  "UploadImageBody": [
+   "file",
+   "image_url",
+   "purpose"
+  ],
+  "UploadImageResource": [
+   "file_id"
+  ]
+ },
+ "spec_sha256": "8c77ad8d57a1432c4db9d7c83bf51607072ffc48f10e7a22d096480ef758c773",
+ "spec_version": "2.3.0"
+}
