@@ -1,0 +1,7 @@
+{"data": [
+  {"campaign_id": "cmpn_A", "impressions": 18000, "clicks": 400, "spend": 600.0,
+   "conversions": 30, "click_through_conversions": 15, "view_through_conversions": 15},
+  {"campaign_id": "cmpn_B", "impressions": 15000, "clicks": 300, "spend": 600.0,
+   "conversions": 15, "click_through_conversions": 15, "view_through_conversions": 0,
+   "order_created_attributed_sales": 2400.0}
+]}
