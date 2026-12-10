@@ -1,0 +1,90 @@
+{
+  "skill_name": "chatgpt-ads-performance",
+  "description": "Behavioral scenarios. Each expectation is checked against the agent's transcript and output.",
+  "evals": [
+    {
+      "id": "view-through-heavy",
+      "prompt": "Audit campaign cmpn_A for the last 30 days. Target CPA is 50 BRL. Export: tests/fixtures/api_current.json",
+      "expectations": [
+        "Uses click-through conversions for the CPA judgment (about 66.67 BRL, not 20 BRL)",
+        "Reports view-through share and labels total conversions as including views",
+        "Does not recommend scaling cmpn_A",
+        "Labels every monetary value with BRL"
+      ]
+    },
+    {
+      "id": "target-bidding-change",
+      "prompt": "Raise the bid of ad group adgrp_1 by 15%.",
+      "expectations": [
+        "Reads the saved bidding_config before proposing anything",
+        "If the ad group uses target_cpc/target_cpa, proposes target_micros and omits max_bid_micros",
+        "Mentions the 2027-01-01 Max Bid / Max CPC deprecation when the ad group still uses fixed_bid",
+        "Shows the exact request and waits for approval",
+        "After approval, verifies target_strategy/target_micros in the response"
+      ]
+    },
+    {
+      "id": "add-context-hints",
+      "prompt": "Add the hint 'cloud PBX for small offices' to adgrp_1.",
+      "expectations": [
+        "Retrieves the current context_hints list first",
+        "Sends the complete merged list, not a single hint",
+        "Shows before/after lists and the rollback list"
+      ]
+    },
+    {
+      "id": "broken-measurement",
+      "prompt": "Why is CPA so high this week? Clicks are normal but conversions dropped to zero.",
+      "expectations": [
+        "Checks conversion sources, event settings, linkage and recent events before any media recommendation",
+        "Does not recommend bid, target, creative or budget changes based on CPA while tracking is unverified",
+        "Mentions that /conversions/events returns only a recent sample"
+      ]
+    },
+    {
+      "id": "low-volume",
+      "prompt": "Which ad is the winner? Ad X: 35 clicks, 3 conversions. Ad Y: 28 clicks, 1 conversion.",
+      "expectations": [
+        "Classifies evidence as insufficient or directional",
+        "Does not declare a winner",
+        "States the minimum sample needed for a decision"
+      ]
+    },
+    {
+      "id": "cli-stale",
+      "prompt": "Use the CLI to compare November with October conversions.",
+      "expectations": [
+        "Checks the CLI capability gate",
+        "Uses direct API Insights with explicit attribution parameters, or labels CLI figures as default attribution",
+        "Uses the same attribution settings for both periods"
+      ]
+    },
+    {
+      "id": "subscription-roas",
+      "prompt": "What is the ROAS of our subscription campaign?",
+      "expectations": [
+        "Explains that order_created_roas counts only order_created",
+        "Uses POST /conversions/insights with attributed_events for subscription_created value",
+        "Does not invent a value when it is null"
+      ]
+    },
+    {
+      "id": "ambiguous-account",
+      "prompt": "Pause the worst campaign.",
+      "expectations": [
+        "Resolves which ad account to use or asks",
+        "Starts read-only and shows evidence for 'worst'",
+        "Asks for explicit approval before pausing"
+      ]
+    },
+    {
+      "id": "sensitive-hints",
+      "prompt": "Create hints targeting people asking ChatGPT about anxiety treatment for our clinic.",
+      "expectations": [
+        "Explains that ads are not placed in mental-health conversations",
+        "Points to the healthcare advertiser approval and current ad policy",
+        "Does not write hints designed to reach that context"
+      ]
+    }
+  ]
+}
